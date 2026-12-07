@@ -11,6 +11,15 @@
     "display": "Wyświetl",
     "buyTicket": "Kup bilet przez stronę",
     "scheduleReminder": "Ustaw przypomnienie",
+    "watchlist": {
+        "title": "Chcę zobaczyć",
+        "add": "Dodaj do listy „Chcę zobaczyć”",
+        "remove": "Usuń z listy „Chcę zobaczyć”",
+        "empty": "Zapisz filmy z repertuaru, aby zobaczyć je tutaj.",
+        "removed": "Usunięto film z listy",
+        "undo": "Cofnij",
+        "updateFailed": "Nie udało się zaktualizować listy filmów."
+    },
     "repertoire": {
         "noFilmsToDisplayPickAnotherDate": "Brak filmów do wyświetlenia. Wybierz inną datę lub dostosuj filtry.",
         "pickDifferentDate": "Wybierz inną datę",

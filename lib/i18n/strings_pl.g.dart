@@ -50,6 +50,7 @@ class TranslationsPl with BaseTranslations<AppLocale, Translations> implements T
 	@override String get display => 'Wyświetl';
 	@override String get buyTicket => 'Kup bilet przez stronę';
 	@override String get scheduleReminder => 'Ustaw przypomnienie';
+	@override late final _Translations$watchlist$pl watchlist = _Translations$watchlist$pl._(_root);
 	@override late final _Translations$repertoire$pl repertoire = _Translations$repertoire$pl._(_root);
 	@override late final _Translations$filmDetails$pl filmDetails = _Translations$filmDetails$pl._(_root);
 	@override late final _Translations$filters$pl filters = _Translations$filters$pl._(_root);
@@ -58,6 +59,22 @@ class TranslationsPl with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$genres$pl genres = _Translations$genres$pl._(_root);
 	@override late final _Translations$languageType$pl languageType = _Translations$languageType$pl._(_root);
 	@override late final _Translations$seatplan$pl seatplan = _Translations$seatplan$pl._(_root);
+}
+
+// Path: watchlist
+class _Translations$watchlist$pl implements Translations$watchlist$en {
+	_Translations$watchlist$pl._(this._root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Chcę zobaczyć';
+	@override String get add => 'Dodaj do listy „Chcę zobaczyć”';
+	@override String get remove => 'Usuń z listy „Chcę zobaczyć”';
+	@override String get empty => 'Zapisz filmy z repertuaru, aby zobaczyć je tutaj.';
+	@override String get removed => 'Usunięto film z listy';
+	@override String get undo => 'Cofnij';
+	@override String get updateFailed => 'Nie udało się zaktualizować listy filmów.';
 }
 
 // Path: repertoire
@@ -213,6 +230,13 @@ extension on TranslationsPl {
 			'display' => 'Wyświetl',
 			'buyTicket' => 'Kup bilet przez stronę',
 			'scheduleReminder' => 'Ustaw przypomnienie',
+			'watchlist.title' => 'Chcę zobaczyć',
+			'watchlist.add' => 'Dodaj do listy „Chcę zobaczyć”',
+			'watchlist.remove' => 'Usuń z listy „Chcę zobaczyć”',
+			'watchlist.empty' => 'Zapisz filmy z repertuaru, aby zobaczyć je tutaj.',
+			'watchlist.removed' => 'Usunięto film z listy',
+			'watchlist.undo' => 'Cofnij',
+			'watchlist.updateFailed' => 'Nie udało się zaktualizować listy filmów.',
 			'repertoire.noFilmsToDisplayPickAnotherDate' => 'Brak filmów do wyświetlenia. Wybierz inną datę lub dostosuj filtry.',
 			'repertoire.pickDifferentDate' => 'Wybierz inną datę',
 			'repertoire.adjustFilters' => 'Dostosuj filtry',

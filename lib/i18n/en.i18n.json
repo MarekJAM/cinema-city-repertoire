@@ -11,6 +11,15 @@
     "display": "Display",
     "buyTicket": "Buy ticket on website",
     "scheduleReminder": "Schedule reminder",
+    "watchlist": {
+        "title": "Want to see",
+        "add": "Add to Want to see",
+        "remove": "Remove from Want to see",
+        "empty": "Save films from the repertoire to find them here.",
+        "removed": "Film removed",
+        "undo": "Undo",
+        "updateFailed": "Could not update your saved films."
+    },
     "repertoire": {
         "noFilmsToDisplayPickAnotherDate": "No films to display. Pick another date or adjust filters.",
         "pickDifferentDate": "Pick a different date",

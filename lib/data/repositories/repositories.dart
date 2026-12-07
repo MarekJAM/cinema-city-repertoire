@@ -8,3 +8,4 @@ export './film_api_client.dart';
 export './filters_storage.dart';
 export 'filters_repository.dart';
 export './filters_storage_hive.dart';
+export 'watchlist_repository.dart';

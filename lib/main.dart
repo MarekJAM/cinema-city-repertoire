@@ -47,6 +47,7 @@ void main() async {
   runApp(
     MultiBlocProvider(
       providers: [
+        BlocProvider<WatchlistCubit>(create: (context) => di()),
         BlocProvider<CinemasCubit>(create: (context) => di()..getCinemas()),
         BlocProvider<RepertoireBloc>(create: (context) => di()),
         BlocProvider<DatesCubit>(create: (context) => di()),

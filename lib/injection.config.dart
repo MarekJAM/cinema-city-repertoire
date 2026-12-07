@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:cinema_city/app_module.dart' as _i645;
 import 'package:cinema_city/bloc/cinemas/cinemas_cubit.dart' as _i171;
 import 'package:cinema_city/bloc/dates/dates_cubit.dart' as _i176;
@@ -16,6 +17,7 @@ import 'package:cinema_city/bloc/film_details/film_details_cubit.dart' as _i449;
 import 'package:cinema_city/bloc/film_scores/film_scores_cubit.dart' as _i219;
 import 'package:cinema_city/bloc/filters/filters_cubit.dart' as _i49;
 import 'package:cinema_city/bloc/repertoire/repertoire_bloc.dart' as _i914;
+import 'package:cinema_city/bloc/watchlist/watchlist_cubit.dart' as _i1054;
 import 'package:cinema_city/data/repositories/cinemas_api_client.dart' as _i461;
 import 'package:cinema_city/data/repositories/cinemas_local_storage_api.dart'
     as _i348;
@@ -34,6 +36,9 @@ import 'package:cinema_city/data/repositories/repertoire_api_client.dart'
 import 'package:cinema_city/data/repositories/repertoire_repository.dart'
     as _i80;
 import 'package:cinema_city/data/repositories/repositories.dart' as _i400;
+import 'package:cinema_city/data/repositories/watchlist_repository.dart'
+    as _i626;
+import 'package:cinema_city/data/repositories/watchlist_storage.dart' as _i328;
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
     as _i163;
@@ -65,6 +70,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.filtersBox,
       instanceName: 'filtersBox',
       preResolve: true,
+    );
+    gh.lazySingleton<_i328.WatchlistStorage>(
+      () => _i328.WatchlistStorage(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.dioFilmweb,
@@ -98,6 +106,9 @@ extension GetItInjectableX on _i174.GetIt {
         client: gh<_i361.Dio>(instanceName: 'dioFilmweb'),
       ),
     );
+    gh.lazySingleton<_i626.WatchlistRepository>(
+      () => _i626.WatchlistRepository(gh<_i328.WatchlistStorage>()),
+    );
     gh.lazySingleton<_i263.FiltersRepository>(
       () => _i263.FiltersRepository(gh<_i400.FiltersStorage>()),
     );
@@ -117,6 +128,9 @@ extension GetItInjectableX on _i174.GetIt {
         repertoireApiClient: gh<_i400.RepertoireApiClient>(),
         filmApiClient: gh<_i400.FilmApiClient>(),
       ),
+    );
+    gh.factory<_i1054.WatchlistCubit>(
+      () => _i1054.WatchlistCubit(gh<_i400.WatchlistRepository>()),
     );
     gh.factory<_i49.FiltersCubit>(
       () =>

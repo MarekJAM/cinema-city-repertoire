@@ -11,3 +11,4 @@ export 'event_types.dart';
 export 'film_rating.dart';
 export 'event_ticketing_status.dart';
 export 'seatplan.dart';
+export 'saved_film.dart';

@@ -10,6 +10,7 @@ import '../../bloc/blocs.dart';
 import '../../i18n/strings.g.dart';
 import '../../utils/date_helper.dart';
 import '../pages/film_details_page.dart';
+import 'watchlist_action.dart';
 import 'widgets.dart';
 
 class RepertoireFilmItemWidget extends StatelessWidget {
@@ -31,9 +32,7 @@ class RepertoireFilmItemWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             GestureDetector(
-              onTap: () {
-                _goToFilmDetails(context, data.film);
-              },
+              onTap: () => _goToFilmDetails(context, data.film),
               child: Column(
                 children: [
                   FilmPoster(imageUrl: data.film.posterLink),
@@ -48,74 +47,31 @@ class RepertoireFilmItemWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: .start,
                   children: <Widget>[
-                    GestureDetector(
-                      onTap: () {
-                        _goToFilmDetails(context, data.film);
-                      },
-                      child: Text(
-                        data.film.name,
-                        style: const TextStyle(fontWeight: .bold),
-                        softWrap: true,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Wrap(
-                      crossAxisAlignment: .center,
-                      runSpacing: 3,
-                      children: <Widget>[
-                        if (data.film.ageRestriction != null)
-                          Padding(
-                            padding: const .only(right: 4),
-                            child: Skeleton.leaf(
-                              child: FilmAgeRestrictionIndicator(
-                                data.film.ageRestriction!,
+                    Row(
+                      crossAxisAlignment: .start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: .start,
+                            children: [
+                              GestureDetector(
+                                onTap: () =>
+                                    _goToFilmDetails(context, data.film),
+                                child: Text(
+                                  data.film.name,
+                                  style: const TextStyle(fontWeight: .bold),
+                                  softWrap: true,
+                                ),
                               ),
-                            ),
-                          ),
-                        Padding(
-                          padding: const .only(right: 4),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 3,
-                              vertical: 1,
-                            ),
-                            decoration: BoxDecoration(
-                              border: .all(
-                                color: context.colorScheme.outlineVariant,
-                              ),
-                              borderRadius: const BorderRadius.all(
-                                .circular(5),
-                              ),
-                            ),
-                            child: Text(
-                              t.filmDetails.filmLengthValue(
-                                val: '${data.film.length}',
-                              ),
-                              style: const TextStyle(fontSize: 10),
-                            ),
+                              const SizedBox(height: 2),
+                              _FilmMetadata(film: data.film),
+                            ],
                           ),
                         ),
-                        for (final item in data.film.genres)
-                          Skeleton.leaf(
-                            child: Padding(
-                              padding: const .only(right: 4),
-                              child: Container(
-                                padding: const .symmetric(
-                                  horizontal: 3,
-                                  vertical: 1,
-                                ),
-                                decoration: BoxDecoration(
-                                  borderRadius: const .all(.circular(5)),
-                                  color: context
-                                      .colorScheme
-                                      .surfaceContainerHighest,
-                                ),
-                                child: Text(
-                                  item,
-                                  style: const TextStyle(fontSize: 10),
-                                ),
-                              ),
-                            ),
+                        if (Skeletonizer.maybeOf(context)?.enabled != true)
+                          SizedBox.square(
+                            dimension: 44,
+                            child: WatchlistButton(film: data.film),
                           ),
                       ],
                     ),
@@ -133,6 +89,57 @@ class RepertoireFilmItemWidget extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _FilmMetadata extends StatelessWidget {
+  const _FilmMetadata({required this.film});
+
+  final Film film;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      crossAxisAlignment: .center,
+      runSpacing: 3,
+      children: <Widget>[
+        if (film.ageRestriction != null)
+          Padding(
+            padding: const .only(right: 4),
+            child: Skeleton.leaf(
+              child: FilmAgeRestrictionIndicator(film.ageRestriction!),
+            ),
+          ),
+        Padding(
+          padding: const .only(right: 4),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+            decoration: BoxDecoration(
+              border: .all(color: context.colorScheme.outlineVariant),
+              borderRadius: const BorderRadius.all(.circular(5)),
+            ),
+            child: Text(
+              t.filmDetails.filmLengthValue(val: '${film.length}'),
+              style: const TextStyle(fontSize: 10),
+            ),
+          ),
+        ),
+        for (final item in film.genres)
+          Skeleton.leaf(
+            child: Padding(
+              padding: const .only(right: 4),
+              child: Container(
+                padding: const .symmetric(horizontal: 3, vertical: 1),
+                decoration: BoxDecoration(
+                  borderRadius: const .all(.circular(5)),
+                  color: context.colorScheme.surfaceContainerHighest,
+                ),
+                child: Text(item, style: const TextStyle(fontSize: 10)),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
@@ -173,7 +180,14 @@ class FilmPosterFallback extends StatelessWidget {
         mainAxisAlignment: .center,
         children: [
           const Icon(Icons.image_not_supported_rounded),
-          Text(t.filmDetails.posterError, textAlign: .center),
+          Flexible(
+            child: Text(
+              t.filmDetails.posterError,
+              textAlign: .center,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
     );

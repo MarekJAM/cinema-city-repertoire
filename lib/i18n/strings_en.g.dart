@@ -78,6 +78,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Schedule reminder'
 	String get scheduleReminder => 'Schedule reminder';
 
+	late final Translations$watchlist$en watchlist = Translations$watchlist$en._(_root);
 	late final Translations$repertoire$en repertoire = Translations$repertoire$en._(_root);
 	late final Translations$filmDetails$en filmDetails = Translations$filmDetails$en._(_root);
 	late final Translations$filters$en filters = Translations$filters$en._(_root);
@@ -86,6 +87,36 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$genres$en genres = Translations$genres$en._(_root);
 	late final Translations$languageType$en languageType = Translations$languageType$en._(_root);
 	late final Translations$seatplan$en seatplan = Translations$seatplan$en._(_root);
+}
+
+// Path: watchlist
+class Translations$watchlist$en {
+	Translations$watchlist$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Want to see'
+	String get title => 'Want to see';
+
+	/// en: 'Add to Want to see'
+	String get add => 'Add to Want to see';
+
+	/// en: 'Remove from Want to see'
+	String get remove => 'Remove from Want to see';
+
+	/// en: 'Save films from the repertoire to find them here.'
+	String get empty => 'Save films from the repertoire to find them here.';
+
+	/// en: 'Film removed'
+	String get removed => 'Film removed';
+
+	/// en: 'Undo'
+	String get undo => 'Undo';
+
+	/// en: 'Could not update your saved films.'
+	String get updateFailed => 'Could not update your saved films.';
 }
 
 // Path: repertoire
@@ -363,6 +394,13 @@ extension on Translations {
 			'display' => 'Display',
 			'buyTicket' => 'Buy ticket on website',
 			'scheduleReminder' => 'Schedule reminder',
+			'watchlist.title' => 'Want to see',
+			'watchlist.add' => 'Add to Want to see',
+			'watchlist.remove' => 'Remove from Want to see',
+			'watchlist.empty' => 'Save films from the repertoire to find them here.',
+			'watchlist.removed' => 'Film removed',
+			'watchlist.undo' => 'Undo',
+			'watchlist.updateFailed' => 'Could not update your saved films.',
 			'repertoire.noFilmsToDisplayPickAnotherDate' => 'No films to display. Pick another date or adjust filters.',
 			'repertoire.pickDifferentDate' => 'Pick a different date',
 			'repertoire.adjustFilters' => 'Adjust filters',

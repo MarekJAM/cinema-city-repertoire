@@ -8,6 +8,7 @@ import '../../data/models/models.dart';
 import '../../i18n/strings.g.dart';
 import '../../utils/date_helper.dart';
 import '../pages/filters_page.dart';
+import '../pages/watchlist_page.dart';
 import 'date_selector.dart';
 
 const _repertoireAppBarHeight = 60.0;
@@ -62,12 +63,9 @@ class _DateChangeListener extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<DatesCubit, DatesState>(
       listenWhen: (previous, current) =>
-          previous.status.isSuccess &&
-          previous.selectedDate != current.selectedDate,
+          previous.status.isSuccess && previous.selectedDate != current.selectedDate,
       listener: (context, state) {
-        context.read<RepertoireBloc>().add(
-          GetRepertoire(date: state.selectedDate),
-        );
+        context.read<RepertoireBloc>().add(GetRepertoire(date: state.selectedDate));
       },
       child: child,
     );
@@ -98,9 +96,7 @@ List<Widget> _buildRepertoireAppBarActions(BuildContext context) {
     Padding(
       padding: const .all(8.0),
       child: TextButton(
-        style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.all(context.colorScheme.primary),
-        ),
+        style: ButtonStyle(backgroundColor: WidgetStateProperty.all(context.colorScheme.primary)),
         child: Text(
           DateHelper.convertDateToDDMM(datesCubit.state.selectedDate),
           style: const TextStyle(color: Colors.white),
@@ -118,18 +114,15 @@ List<Widget> _buildRepertoireAppBarActions(BuildContext context) {
       listenWhen: (prev, cur) => prev.status.isLoading && cur.status.isSuccess,
       listener: (context, state) {
         if (state.status.isSuccess) {
-          BlocProvider.of<DatesCubit>(
-            context,
-          ).getDates(DateHelper.getDateTimeInAYear, state.favoriteCinemaIds);
+          BlocProvider.of<DatesCubit>(context)
+              .getDates(DateHelper.getDateTimeInAYear, state.favoriteCinemaIds);
         }
       },
       builder: (context, state) => _AppBarIconAction(
         tooltip: t.cinemas.name,
         icon: Icons.theaters_rounded,
         badgeCount: state.pickedCinemaIds.length,
-        onPressed: state.status.isSuccess
-            ? () => _showCinemasList(context)
-            : null,
+        onPressed: state.status.isSuccess ? () => _showCinemasList(context) : null,
       ),
     ),
     BlocBuilder<FiltersCubit, FiltersState>(
@@ -137,10 +130,13 @@ List<Widget> _buildRepertoireAppBarActions(BuildContext context) {
         tooltip: t.filters.name,
         icon: Icons.filter_alt_rounded,
         badgeCount: _activeFilterCount(state),
-        onPressed: () {
-          Navigator.of(context).push(FiltersPage.route());
-        },
+        onPressed: () => Navigator.of(context).push(FiltersPage.route()),
       ),
+    ),
+    _AppBarIconAction(
+      tooltip: t.watchlist.title,
+      icon: Icons.bookmarks_outlined,
+      onPressed: () => Navigator.of(context).push(WatchlistPage.route()),
     ),
   ];
 }
@@ -166,10 +162,7 @@ int _activeFilterCount(FiltersState state) {
         if ((genres?.length ?? 0) < allGenresCount) count++;
       case EventTypeFilter(eventTypes: final eventTypes):
         if ((eventTypes?.length ?? 0) < allEventTypes.length) count++;
-      case ScoreFilter(
-        score: final score,
-        showFilmsWithNoScore: final showFilmsWithNoScore,
-      ):
+      case ScoreFilter(score: final score, showFilmsWithNoScore: final showFilmsWithNoScore):
         if ((score ?? 0) > 0 || showFilmsWithNoScore == false) count++;
     }
   }
@@ -181,7 +174,7 @@ class _AppBarIconAction extends StatelessWidget {
   const _AppBarIconAction({
     required this.tooltip,
     required this.icon,
-    required this.badgeCount,
+    this.badgeCount = 0,
     required this.onPressed,
   });
 
@@ -205,9 +198,7 @@ class _AppBarIconAction extends StatelessWidget {
               Positioned(
                 top: 6,
                 right: 4,
-                child: IgnorePointer(
-                  child: _ActionCountIndicator(count: badgeCount),
-                ),
+                child: IgnorePointer(child: _ActionCountIndicator(count: badgeCount)),
               ),
           ],
         ),
