@@ -77,13 +77,16 @@ class _RepertoireAppBarTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RichText(
-      text: TextSpan(
-        children: [
-          TextSpan(text: '${t.appBarTitlePart1}\n'),
-          TextSpan(text: t.appBarTitlePart2, style: TextStyle(fontSize: 16)),
-        ],
-        style: TextStyle(color: context.colorScheme.primary, fontSize: 22),
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(text: '${t.appBarTitlePart1}\n'),
+            TextSpan(text: t.appBarTitlePart2, style: const TextStyle(fontSize: 16)),
+          ],
+          style: TextStyle(color: context.colorScheme.primary, fontSize: 22),
+        ),
       ),
     );
   }
