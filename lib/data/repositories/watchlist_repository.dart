@@ -11,5 +11,7 @@ class WatchlistRepository {
 
   Map<String, SavedFilm> loadSavedFilms() => _storage.read();
 
-  Future<void> saveFilms(Iterable<SavedFilm> films) => _storage.write(films);
+  Future<void> saveFilm(SavedFilm film) => _storage.saveFilm(film);
+
+  Future<void> removeFilm(String id) => _storage.removeFilm(id);
 }

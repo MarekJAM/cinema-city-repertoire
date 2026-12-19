@@ -1,3 +1,8 @@
+import 'package:hive_ce/hive.dart';
+
+part 'saved_film.g.dart';
+
+@HiveType(typeId: 3)
 final class SavedFilm {
   const SavedFilm({
     required this.id,
@@ -6,35 +11,12 @@ final class SavedFilm {
     this.posterUrl,
   });
 
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String title;
+  @HiveField(2)
   final DateTime addedAt;
+  @HiveField(3)
   final String? posterUrl;
-
-  static SavedFilm? fromJson(Object? json) {
-    if (json case {
-      'filmId': final String id,
-      'title': final String title,
-      'addedAt': final String date,
-    }) {
-      final addedAt = DateTime.tryParse(date);
-      if (id.isNotEmpty && addedAt != null) {
-        final posterUrl = json['posterUrl'];
-        return SavedFilm(
-          id: id,
-          title: title,
-          addedAt: addedAt,
-          posterUrl: posterUrl is String ? posterUrl : null,
-        );
-      }
-    }
-    return null;
-  }
-
-  Map<String, String> toJson() => {
-    'filmId': id,
-    'title': title,
-    'addedAt': addedAt.toUtc().toIso8601String(),
-    'posterUrl': ?posterUrl,
-  };
 }

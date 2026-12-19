@@ -7,6 +7,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'cinema_city_interceptors.dart';
+import 'data/models/saved_film.dart';
 import 'filmweb_interceptors.dart';
 
 @module
@@ -33,6 +34,10 @@ abstract class RegisterModule {
   @preResolve
   @Named('filtersBox')
   Future<Box> get filtersBox async => await Hive.openBox<dynamic>('filtersBox');
+
+  @preResolve
+  @Named('watchlistBox')
+  Future<Box<SavedFilm>> get watchlistBox => Hive.openBox<SavedFilm>('watchlist');
 
   FlutterLocalNotificationsPlugin get localNotifications => FlutterLocalNotificationsPlugin();
 }

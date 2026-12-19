@@ -1,41 +1,19 @@
-import 'dart:convert';
-
+import 'package:hive_ce/hive.dart';
 import 'package:injectable/injectable.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/saved_film.dart';
 
 @lazySingleton
 class WatchlistStorage {
-  WatchlistStorage(this._preferences);
+  WatchlistStorage(@Named('watchlistBox') this._box);
 
-  static const _key = 'watchlist';
-  final SharedPreferences _preferences;
+  final Box<SavedFilm> _box;
 
-  Map<String, SavedFilm> read() {
-    final stored = _preferences.get(_key);
-    if (stored is! String) return {};
+  Map<String, SavedFilm> read() => {
+    for (final film in _box.values) film.id: film,
+  };
 
-    try {
-      final decoded = jsonDecode(stored);
-      if (decoded is! List) return {};
+  Future<void> saveFilm(SavedFilm film) => _box.put(film.id, film);
 
-      final films = <String, SavedFilm>{};
-      for (final entry in decoded) {
-        final film = SavedFilm.fromJson(entry);
-        if (film != null) films[film.id] = film;
-      }
-      return films;
-    } on FormatException {
-      return {};
-    }
-  }
-
-  Future<void> write(Iterable<SavedFilm> films) async {
-    final saved = await _preferences.setString(
-      _key,
-      jsonEncode([for (final film in films) film.toJson()]),
-    );
-    if (!saved) throw Exception('Could not write watchlist preferences');
-  }
+  Future<void> removeFilm(String id) => _box.delete(id);
 }

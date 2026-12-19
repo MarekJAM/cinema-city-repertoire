@@ -30,21 +30,18 @@ class WatchlistCubit extends Cubit<WatchlistState> {
   Future<void> restoreFilm(SavedFilm film) => _update(film.id, film: film);
 
   Future<void> _update(String id, {SavedFilm? film}) {
-    // Each change writes the entire list, so apply it after the previous write.
     _pendingWrite = _pendingWrite.then((_) async {
       if (isClosed) return;
       final previous = state.films;
       final existing = previous[id];
       if ((existing != null) == (film != null)) return;
 
-      final updated = Map.of(previous);
-      if (film == null) {
-        updated.remove(id);
-      } else {
-        updated[id] = film;
-      }
       try {
-        await _repository.saveFilms(updated.values);
+        if (film == null) {
+          await _repository.removeFilm(id);
+        } else {
+          await _repository.saveFilm(film);
+        }
       } catch (error, stackTrace) {
         if (isClosed) return;
         addError(error, stackTrace);
@@ -54,7 +51,7 @@ class WatchlistCubit extends Cubit<WatchlistState> {
       if (isClosed) return;
       emit(
         WatchlistState(
-          films: Map.unmodifiable(updated),
+          films: Map.unmodifiable(_repository.loadSavedFilms()),
           removedFilm: film == null ? existing : null,
         ),
       );

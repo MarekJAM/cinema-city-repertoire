@@ -18,6 +18,7 @@ import 'package:cinema_city/bloc/film_scores/film_scores_cubit.dart' as _i219;
 import 'package:cinema_city/bloc/filters/filters_cubit.dart' as _i49;
 import 'package:cinema_city/bloc/repertoire/repertoire_bloc.dart' as _i914;
 import 'package:cinema_city/bloc/watchlist/watchlist_cubit.dart' as _i1054;
+import 'package:cinema_city/data/models/saved_film.dart' as _i120;
 import 'package:cinema_city/data/repositories/cinemas_api_client.dart' as _i461;
 import 'package:cinema_city/data/repositories/cinemas_local_storage_api.dart'
     as _i348;
@@ -71,12 +72,14 @@ extension GetItInjectableX on _i174.GetIt {
       instanceName: 'filtersBox',
       preResolve: true,
     );
-    gh.lazySingleton<_i328.WatchlistStorage>(
-      () => _i328.WatchlistStorage(gh<_i460.SharedPreferences>()),
-    );
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.dioFilmweb,
       instanceName: 'dioFilmweb',
+    );
+    await gh.factoryAsync<_i738.Box<_i120.SavedFilm>>(
+      () => registerModule.watchlistBox,
+      instanceName: 'watchlistBox',
+      preResolve: true,
     );
     gh.factory<_i833.FiltersStorage>(
       () => _i347.FiltersStorageHive(
@@ -104,6 +107,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i622.FilmScoresApiClient>(
       () => _i622.FilmScoresApiClient(
         client: gh<_i361.Dio>(instanceName: 'dioFilmweb'),
+      ),
+    );
+    gh.lazySingleton<_i328.WatchlistStorage>(
+      () => _i328.WatchlistStorage(
+        gh<_i738.Box<_i120.SavedFilm>>(instanceName: 'watchlistBox'),
       ),
     );
     gh.lazySingleton<_i626.WatchlistRepository>(

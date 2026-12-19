@@ -6,11 +6,13 @@ import 'package:hive_ce/hive_ce.dart';
 import 'package:cinema_city/data/models/filters/event_type_filter.dart';
 import 'package:cinema_city/data/models/filters/genre_filter.dart';
 import 'package:cinema_city/data/models/filters/score_filter.dart';
+import 'package:cinema_city/data/models/saved_film.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
     registerAdapter(EventTypeFilterAdapter());
     registerAdapter(GenreFilterAdapter());
+    registerAdapter(SavedFilmAdapter());
     registerAdapter(ScoreFilterAdapter());
   }
 }
@@ -19,6 +21,7 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
     registerAdapter(EventTypeFilterAdapter());
     registerAdapter(GenreFilterAdapter());
+    registerAdapter(SavedFilmAdapter());
     registerAdapter(ScoreFilterAdapter());
   }
 }
