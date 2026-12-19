@@ -47,6 +47,7 @@ dev_dependencies:
   slang_build_runner: ^4.19.0
   bloc_test: ^10.0.2
   mocktail: ^1.0.5
+  flutter_native_splash: ^2.4.8
 
 flutter:
   uses-material-design: true

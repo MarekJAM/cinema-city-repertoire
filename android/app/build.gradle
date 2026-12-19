@@ -34,17 +34,13 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "com.marekjam.cinema_city_repertoire"
-    compileSdkVersion 36
+    compileSdk = 37
     ndkVersion = "29.0.14033849"
 
     compileOptions {
         coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = 17
     }
 
     sourceSets {
@@ -90,4 +86,10 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
