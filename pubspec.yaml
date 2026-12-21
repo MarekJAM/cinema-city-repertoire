@@ -51,7 +51,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-#  assets:
+  shaders:
+    - shaders/poster.frag
+    - shaders/ambient.frag
+    - shaders/ambient_palette.frag
 
 flutter_launcher_icons:
   android: false

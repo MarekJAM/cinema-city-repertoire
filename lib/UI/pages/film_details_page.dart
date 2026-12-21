@@ -1,7 +1,8 @@
 import 'package:cinema_city/UI/widgets/widgets.dart';
 import 'package:cinema_city/utils/theme_context_extensions.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../bloc/blocs.dart';
 import '../../data/models/film.dart';
@@ -14,38 +15,39 @@ class FilmDetailsPage extends StatelessWidget {
   const FilmDetailsPage({super.key, required this.film});
 
   static Route<void> route(Film film) {
-    return MaterialPageRoute(
-      builder: (BuildContext context) => FilmDetailsPage(film: film),
+    return PageRouteBuilder<void>(
+      transitionDuration: const Duration(milliseconds: 380),
+      reverseTransitionDuration: const Duration(milliseconds: 320),
+      pageBuilder: (_, _, _) => FilmDetailsPage(film: film),
+      transitionsBuilder: (_, animation, _, child) =>
+          FadeTransition(opacity: animation, child: child),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return FilmDetailsView(film: film);
-  }
-}
-
-class FilmDetailsView extends StatelessWidget {
-  final Film film;
-
-  const FilmDetailsView({super.key, required this.film});
-
-  @override
-  Widget build(BuildContext context) {
-    var mediaQuery = MediaQuery.of(context);
+    final topInset = MediaQuery.paddingOf(context).top;
     return Scaffold(
-      body: SafeArea(
-        child: Container(
-          height: mediaQuery.size.height,
-          color: context.colorScheme.surface,
+      backgroundColor: context.colorScheme.surface,
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemStatusBarContrastEnforced: false,
+        ),
+        child: SafeArea(
+          top: false,
           child: CustomScrollView(
             slivers: [
               SliverPersistentHeader(
+                pinned: true,
                 delegate: SliverHeader(
+                  posterTag: film.id,
                   imageUrl: film.posterLink ?? "",
                   videoUrl: film.videoLink,
-                  maxExtent: 450,
-                  minExtent: 0,
+                  maxExtent: 450 + topInset,
+                  minExtent: topInset,
                 ),
               ),
               SliverToBoxAdapter(
@@ -67,9 +69,8 @@ class FilmDetailsView extends StatelessWidget {
                             errorMessage: state.message,
                             buttonMessage: t.refresh,
                             buttonOnPressed: () {
-                              BlocProvider.of<FilmDetailsCubit>(
-                                context,
-                              ).getFilmDetails(film);
+                              BlocProvider.of<FilmDetailsCubit>(context)
+                                  .getFilmDetails(film);
                             },
                           ),
                         };

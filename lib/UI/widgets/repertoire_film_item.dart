@@ -10,6 +10,7 @@ import '../../bloc/blocs.dart';
 import '../../i18n/strings.g.dart';
 import '../../utils/date_helper.dart';
 import '../pages/film_details_page.dart';
+import 'poster_hero.dart';
 import 'watchlist_action.dart';
 import 'widgets.dart';
 
@@ -35,7 +36,12 @@ class RepertoireFilmItemWidget extends StatelessWidget {
               onTap: () => _goToFilmDetails(context, data.film),
               child: Column(
                 children: [
-                  FilmPoster(imageUrl: data.film.posterLink),
+                  PosterHero(
+                    tag: (data.film.posterLink?.isNotEmpty ?? false)
+                        ? data.film.id
+                        : null,
+                    child: FilmPoster(imageUrl: data.film.posterLink),
+                  ),
                   const SizedBox(height: 2),
                   FilmWebScoreWrap(data: data),
                 ],

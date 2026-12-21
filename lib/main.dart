@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cinema_city/i18n/strings.g.dart';
 import 'package:cinema_city/local_notifications_setup.dart';
 import 'package:flutter/foundation.dart';
@@ -11,6 +13,7 @@ import 'package:timezone/data/latest.dart' as tz;
 import 'bloc/bloc_observer.dart';
 import './bloc/blocs.dart';
 import 'app.dart';
+import 'UI/widgets/poster_hero.dart';
 import 'injection.dart';
 import 'hive_registrar.g.dart';
 
@@ -19,6 +22,7 @@ void main() async {
 
   if (kDebugMode) Bloc.observer = AppBlocObserver();
 
+  unawaited(PosterHero.preload());
   await Hive.initFlutter();
 
   Hive.registerAdapters();
